@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Nutricional · Ana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --beige: #F0EAE0;
+    --beige-dark: #E4DACE;
+    --olive: #6B7C5C;
+    --olive-light: #8A9B6E;
+    --olive-pale: #D6DEC9;
+    --text: #3A3028;
+    --text-light: #7A6A5A;
+    --white: #FFFFFF;
+    --accent: #C4785A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* PORTADA */
+  .hero {
+    background: linear-gradient(160deg, var(--beige) 0%, var(--cream) 60%, #EEE8DC 100%);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--olive-pale) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #E8C9A8 0%, transparent 70%);
+    opacity: 0.4;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--olive); font-style: italic; }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 88px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--text-light);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .badge {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    color: var(--text-light);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .badge.green { background: var(--olive-pale); border-color: var(--olive-light); color: var(--olive); }
+
+  /* NOTA PESOS — banner global */
+  .pesos-banner {
+    background: #F5F2EA;
+    border-top: 1px solid var(--beige-dark);
+    border-bottom: 1px solid var(--beige-dark);
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .pesos-banner strong { color: var(--olive); font-weight: 500; }
+
+  /* NAV */
+  .nav-wrapper {
+    background: var(--white);
+    border-bottom: 1px solid var(--beige-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-scroll {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    padding: 16px 18px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--olive); }
+  .nav-btn.active { color: var(--olive); border-bottom-color: var(--olive); }
+
+  /* SECCIONES */
+  .section { display: none; padding: 40px 20px 60px; max-width: 860px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .day-header { margin-bottom: 32px; }
+  .day-label {
+    display: inline-block;
+    background: var(--olive-pale);
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .day-label.blue { background: #D8E8F0; color: #4A7A9B; }
+  .day-label.purple { background: #E8D8F0; color: #7A4A9B; }
+  .day-label.sand { background: #F5F0E0; color: #8A7A4A; }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .day-obj { font-size: 13px; color: var(--text-light); }
+  .day-obj strong { color: var(--olive); font-weight: 500; }
+
+  /* MACROS CHIPS */
+  .macros-row {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 36px;
+    flex-wrap: wrap;
+  }
+  .macro-chip {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  .macro-chip span { display: block; font-size: 18px; font-weight: 500; color: var(--text); font-family: 'Playfair Display', serif; }
+
+  /* MEAL CARDS */
+  .meals-grid { display: flex; flex-direction: column; gap: 20px; }
+
+  .meal-card {
+    background: var(--white);
+    border-radius: 20px;
+    border: 1px solid var(--beige-dark);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .meal-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.08); }
+
+  /* Color accent bar top de cada card */
+  .meal-card-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--olive-pale), var(--beige-dark));
+  }
+  .meal-card-bar.blue { background: linear-gradient(90deg, #C8DDE8, #D8EBF5); }
+  .meal-card-bar.purple { background: linear-gradient(90deg, #DDD0E8, #EAE0F5); }
+  .meal-card-bar.sand { background: linear-gradient(90deg, #EEE6D0, #F5F0E0); }
+  .meal-card-bar.accent { background: linear-gradient(90deg, #E8C4B0, #F0D8C8); }
+
+  .meal-body { padding: 24px 28px 28px; }
+
+  .meal-time-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .meal-time {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .meal-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .meal-tag {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag-protein { background: #F0E0D4; color: var(--accent); }
+  .tag-tupper { background: var(--olive-pale); color: var(--olive); }
+  .tag-pre { background: #D8E8F0; color: #4A7A9B; }
+  .tag-light { background: #EEE8F5; color: #7A6A9B; }
+  .tag-snack { background: #F5F0E0; color: #8A7A4A; }
+
+  .meal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .meal-section-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 10px;
+    margin-top: 18px;
+  }
+
+  .ingredients-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .ingredients-list li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .ingredients-list li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--olive-light);
+    font-size: 18px;
+    line-height: 1;
+    top: 1px;
+  }
+  .ingredients-list li strong { font-weight: 500; }
+  .ingredients-list li .crudo-tag {
+    font-size: 10px;
+    color: var(--text-light);
+    font-style: italic;
+    margin-left: 4px;
+  }
+
+  .prep-text { font-size: 13.5px; color: var(--text-light); line-height: 1.7; }
+
+  .tupper-note {
+    margin-top: 18px;
+    background: var(--olive-pale);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tupper-note .icon { font-size: 18px; flex-shrink: 0; }
+  .tupper-note p { font-size: 12.5px; color: var(--olive); line-height: 1.5; }
+
+  .tip-note {
+    margin-top: 14px;
+    background: #FFF8F4;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .section-divider {
+    width: 40px; height: 2px;
+    background: var(--olive-pale);
+    margin: 10px 0 20px;
+    border-radius: 2px;
+  }
+
+  /* LISTA DE LA COMPRA */
+  .shopping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .shopping-category {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .shopping-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--beige-dark);
+  }
+  .shopping-category ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .shopping-category li {
+    font-size: 13px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.15s;
+    line-height: 1.4;
+  }
+  .shopping-category li .check {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--beige-dark);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.15s;
+  }
+  .shopping-category li.checked { color: var(--olive-light); text-decoration: line-through; }
+  .shopping-category li.checked .check { background: var(--olive); border-color: var(--olive); color: white; }
+
+  /* NOTAS */
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 28px; }
+  .note-card {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    border-radius: 16px;
+    padding: 26px;
+  }
+  .note-card .note-icon { font-size: 26px; margin-bottom: 12px; }
+  .note-card h3 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .note-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+  .note-card.highlight { background: var(--olive-pale); border-color: var(--olive-light); }
+  .note-card.highlight h3 { color: var(--olive); }
+  .note-card.highlight p { color: #4A5E3A; }
+
+  /* FOOTER */
+  footer {
+    background: var(--beige);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--beige-dark);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .meal-body { padding: 18px 18px 22px; }
+    .shopping-grid { grid-template-columns: 1fr; }
+    .notes-grid { grid-template-columns: 1fr; }
+    .macros-row { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<header class="hero">
+  <p class="hero-eyebrow">Plan Nutricional · 5 Semanas · Minicut</p>
+  <h1>Plan Nutricional <span>Minicut</span></h1>
+  <div class="hero-name">Ana</div>
+  <p class="hero-subtitle">Cumplidendo(te) un mes más ✨</p>
+  <div class="hero-badges">
+    <span class="badge green">145 g proteína / día</span>
+    <span class="badge">Ciclado de carbohidratos</span>
+    <span class="badge green">Recetas frescas y veraniegas</span>
+  </div>
+</header>
+
+<!-- NOTA GLOBAL PESOS -->
+<div class="pesos-banner">
+  <strong>📏 Sobre los gramajes:</strong> Todos los pesos indicados corresponden al alimento <strong>en crudo</strong>, salvo productos listos para consumir como yogur, skyr, queso cottage, pan, tortitas, fruta, verduras ya lavadas y <strong>conservas escurridas</strong> (atún, maíz, garbanzos de bote, espárragos en conserva). La proteína en polvo se indica siempre como <strong>peso del producto en polvo</strong>.
+</div>
+
+<!-- NAVEGACIÓN -->
+<nav class="nav-wrapper">
+  <div class="nav-scroll">
+    <button class="nav-btn active" onclick="showSection('fuerza1', this)">💪 Fuerza 1</button>
+    <button class="nav-btn" onclick="showSection('fuerza2', this)">💪 Fuerza 2</button>
+    <button class="nav-btn" onclick="showSection('running', this)">🏃‍♀️ Running</button>
+    <button class="nav-btn" onclick="showSection('pilates', this)">🧘‍♀️ Pilates</button>
+    <button class="nav-btn" onclick="showSection('descanso1', this)">🌿 Descanso 1</button>
+    <button class="nav-btn" onclick="showSection('descanso2', this)">🌿 Descanso 2</button>
+    <button class="nav-btn" onclick="showSection('compra', this)">🛒 Lista de compra</button>
+    <button class="nav-btn" onclick="showSection('notas', this)">📋 Notas</button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE FUERZA 1
+     MACROS INTERNOS: P 145g / C 210g / G 50g
+     Desayuno: P33 C52 G14 | Comida: P42 C80 G12
+     Snack:    P28 C38 G8  | Cena:   P42 C40 G16
+════════════════════════════════════════════════ -->
+<section id="fuerza1" class="section active">
+  <div class="day-header">
+    <span class="day-label">💪 Día de entrenamiento</span>
+    <h2 class="day-title">Día de Fuerza 1</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Más carbohidrato para rendir.</strong> Hoy toca cargar el depósito. Recetas contundentes, ricas y listas para que el entreno vuele.</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>210 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>50 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO F1 | P33 C52 G14 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+            <span class="meal-tag tag-pre">Pre-entreno</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Tostadas de Aguacate, Huevo Poché y Sésamo</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Pan de centeno o masa madre:</strong> 70 g</li>
+          <li><strong>Huevos L:</strong> 2 uds <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Aguacate:</strong> 1/2 ud</li>
+          <li><strong>Queso fresco 0%:</strong> 60 g</li>
+          <li><strong>Sésamo tostado:</strong> 8 g</li>
+          <li>Rúcula, limón, sal y pimienta al gusto</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Tuesta el pan. Aplasta el aguacate con limón y sal. Unta sobre las tostadas. Escalfa los huevos 3 min en agua con un chorrito de vinagre. Colócalos encima, añade el queso fresco, la rúcula y el sésamo. Listo.</p>
+        <div class="tip-note">✨ Si entrenas pronto, toma este desayuno 60-90 min antes para llegar con energía sin pesadez.</div>
+      </div>
+    </div>
+
+    <!-- COMIDA F1 | P42 C80 G12 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Ensalada de Arroz con Pollo, Mango y Edamame</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Arroz basmati:</strong> 80 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Pechuga de pollo:</strong> 160 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Edamame descongelado:</strong> 60 g <span class="crudo-tag">(peso escurrido)</span></li>
+          <li><strong>Mango fresco:</strong> 70 g en dados</li>
+          <li><strong>Tomate cherry:</strong> 8 uds</li>
+          <li><strong>Aceite de oliva:</strong> 8 g</li>
+          <li>Salsa de soja baja en sal, lima, cilantro o perejil</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cuece el arroz y déjalo enfriar. Cocina el pollo a la plancha con un poco de soja y lima, y córtalo en dados. Mezcla todo en frío con el edamame, el mango y los cherry. Aliña con aceite, lima y soja.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: Guarda el aliño aparte. Aguanta 3 días en nevera. El mango le da un toque veraniego espectacular.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK F1 | P28 C38 G8 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Batido de Proteína + Plátano + Puñado de Almendras</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Whey proteína sabor vainilla o chocolate:</strong> 30 g <span class="crudo-tag">(peso en polvo)</span></li>
+          <li><strong>Leche semidesnatada:</strong> 250 ml</li>
+          <li><strong>Plátano:</strong> 1/2 ud</li>
+          <li><strong>Almendras naturales:</strong> 15 g</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Bate la proteína con la leche y el plátano. Llévalo en botella de agitador y las almendras en una bolsita aparte. El snack más sencillo y completo del plan.</p>
+      </div>
+    </div>
+
+    <!-- CENA F1 | P42 C40 G16 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Burger de Ternera Magra con Boniato Asado y Ensalada</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Carne picada de ternera magra (≥95%):</strong> 180 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Boniato:</strong> 130 g <span class="crudo-tag">(en crudo, con piel)</span></li>
+          <li><strong>Pan de hamburguesa integral:</strong> 1 ud (≈50 g)</li>
+          <li><strong>Queso fresco 0%:</strong> 30 g</li>
+          <li>Lechuga, tomate, cebolla morada al gusto</li>
+          <li><strong>Aceite de oliva:</strong> 8 g</li>
+          <li>Sal, pimienta, ajo en polvo, mostaza</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Pela y corta el boniato en bastones, aliña con aceite y sal y hornea a 200°C unos 25 min. Forma la hamburguesa, sazónala y cocínala a la plancha. Monta con el queso, la lechuga y el tomate. Sirve con los bastones de boniato.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE FUERZA 2
+     MACROS INTERNOS: P 145g / C 210g / G 50g
+     Desayuno: P32 C55 G8 | Comida: P43 C78 G14
+     Snack:    P28 C38 G8 | Cena:   P42 C39 G20
+════════════════════════════════════════════════ -->
+<section id="fuerza2" class="section">
+  <div class="day-header">
+    <span class="day-label">💪 Día de entrenamiento</span>
+    <h2 class="day-title">Día de Fuerza 2</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Carga máxima, sabores nuevos.</strong> Segunda sesión de fuerza con recetas distintas para no aburrirte. ¡A por todas!</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>210 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>50 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO F2 | P32 C55 G8 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-pre">Pre-entreno</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Overnight Oats Proteico con Chía, Plátano y Crema de Cacahuete</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Avena en copos finos:</strong> 60 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Leche semidesnatada:</strong> 200 ml</li>
+          <li><strong>Skyr natural:</strong> 100 g</li>
+          <li><strong>Semillas de chía:</strong> 10 g</li>
+          <li><strong>Crema de cacahuete 100%:</strong> 12 g</li>
+          <li><strong>Plátano:</strong> 1/2 ud</li>
+          <li>Canela y cacao puro en polvo al gusto</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">La noche anterior: mezcla la avena, la leche, el skyr y la chía en un tarro. Tapa y guarda en nevera. Por la mañana: añade la crema de cacahuete, el plátano en rodajas y la canela. Sin cocinar. Listo en 0 minutos.</p>
+        <div class="tip-note">✨ Prepara 2-3 tarros el domingo y tendrás desayunos listos toda la semana.</div>
+      </div>
+    </div>
+
+    <!-- COMIDA F2 | P43 C78 G14 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Ensalada de Pasta con Pavo, Tomate Cherry, Mozzarella y Albahaca</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Pasta integral (fusilli o penne):</strong> 85 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Pechuga de pavo:</strong> 155 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Mozzarella light:</strong> 50 g</li>
+          <li><strong>Tomate cherry:</strong> 10 uds</li>
+          <li><strong>Aceite de oliva:</strong> 10 g</li>
+          <li>Albahaca fresca, sal, pimienta, orégano</li>
+          <li>Vinagre balsámico opcional</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cuece la pasta al dente y enfría con agua fría. Cocina el pavo a la plancha con sal y orégano y córtalo en dados. Mezcla en frío con la pasta, los cherry cortados y la mozzarella en dados. Aliña con aceite, vinagre y albahaca.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: La pasta caprese fría es una de las más apetecibles para llevar. Guarda el aliño aparte si vas a dejar reposar más de 1 día.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK F2 | P28 C38 G8 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Skyr con Fruta y Granola</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Skyr natural:</strong> 200 g</li>
+          <li><strong>Granola sin azúcar:</strong> 30 g</li>
+          <li><strong>Fresas o frutos rojos:</strong> 1 puñado</li>
+          <li>Miel: 5 g (opcional)</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Sirve el skyr en tarro de cristal. Añade la fruta y la granola encima. Llévalo tapado a donde vayas. La granola se guarda aparte para mantener el crujiente si lo llevas de tupper.</p>
+      </div>
+    </div>
+
+    <!-- CENA F2 | P42 C39 G20 -->
+    <div class="meal-card">
+      <div class="meal-card-bar"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Salmón a la Plancha con Patata al Horno y Espinacas Salteadas</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Lomo de salmón fresco:</strong> 160 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Patata:</strong> 150 g <span class="crudo-tag">(en crudo, con piel)</span></li>
+          <li><strong>Espinacas frescas:</strong> 1 puñado grande</li>
+          <li><strong>Aceite de oliva:</strong> 12 g</li>
+          <li>Ajo, limón, eneldo, sal, pimienta</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cuece la patata en dados o ásala al horno con aceite y sal. Cocina el salmón a la plancha con eneldo y limón, 3-4 min por lado. Saltea las espinacas con ajo y un toque de aceite. Sirve junto. Cena elegante en 20 minutos.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE RUNNING
+     MACROS INTERNOS: P 145g / C 195g / G 50g
+     Desayuno: P33 C50 G11 | Comida: P42 C75 G13
+     Snack:    P28 C34 G9  | Cena:   P42 C36 G17
+════════════════════════════════════════════════ -->
+<section id="running" class="section">
+  <div class="day-header">
+    <span class="day-label blue">🏃‍♀️ Día de cardio</span>
+    <h2 class="day-title">Día de Running</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Ligereza y energía sostenida.</strong> Comidas digestivas, frescas y sin pesadez. Perfectas para el running suave.</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>195 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>50 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO RUNNING | P33 C50 G11 -->
+    <div class="meal-card">
+      <div class="meal-card-bar blue"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-pre">Pre-running</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Smoothie Bowl de Mango, Proteína y Granola Crujiente</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Skyr natural:</strong> 150 g</li>
+          <li><strong>Mango congelado:</strong> 100 g</li>
+          <li><strong>Whey proteína sabor vainilla o tropical:</strong> 25 g <span class="crudo-tag">(peso en polvo)</span></li>
+          <li><strong>Granola sin azúcar:</strong> 35 g</li>
+          <li><strong>Semillas de chía:</strong> 8 g</li>
+          <li>Kiwi y fruta fresca para decorar</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Tritura el skyr con el mango congelado y la proteína hasta obtener textura espesa y cremosa. Sirve en bol. Añade la granola, la chía y la fruta fresca por encima. Efecto visual increíble y sabor a verano.</p>
+        <div class="tip-note">✨ Si corres en ayunas o muy temprano, toma solo un plátano antes y este bowl al volver.</div>
+      </div>
+    </div>
+
+    <!-- COMIDA RUNNING | P42 C75 G13 -->
+    <div class="meal-card">
+      <div class="meal-card-bar blue"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Ensalada de Patata, Atún, Huevo Duro y Pimiento Asado</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Patata:</strong> 230 g <span class="crudo-tag">(en crudo, con piel)</span></li>
+          <li><strong>Atún al natural:</strong> 120 g <span class="crudo-tag">(peso escurrido)</span></li>
+          <li><strong>Huevo L:</strong> 1 ud <span class="crudo-tag">(cocido duro)</span></li>
+          <li><strong>Pimiento asado en tiras (conserva):</strong> 60 g <span class="crudo-tag">(peso escurrido)</span></li>
+          <li><strong>Cebolla roja:</strong> 1/4 ud</li>
+          <li><strong>Aceite de oliva:</strong> 10 g</li>
+          <li>Sal, perejil, vinagre de jerez</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cuece las patatas con piel, enfría y pela. Córtalas en dados. Mezcla con el atún escurrido, el huevo picado, el pimiento en tiras y la cebolla morada fina. Aliña con aceite, vinagre y perejil. Mejor de un día para otro.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: Clásico infalible. Prepara doble ración el domingo para dos días de trabajo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK RUNNING | P28 C34 G9 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Yogur Proteico con Cereales y Arándanos</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Yogur griego 0%:</strong> 200 g</li>
+          <li><strong>Cereales tipo muesli o corn flakes sin azúcar:</strong> 30 g</li>
+          <li><strong>Arándanos frescos o congelados:</strong> 1 puñado</li>
+          <li><strong>Whey proteína sabor vainilla:</strong> 10 g <span class="crudo-tag">(peso en polvo)</span></li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Mezcla la proteína en el yogur hasta disolver. Añade los cereales y los arándanos. Si lo llevas al trabajo, guarda los cereales aparte para mantener el crujiente.</p>
+      </div>
+    </div>
+
+    <!-- CENA RUNNING | P42 C36 G17 -->
+    <div class="meal-card">
+      <div class="meal-card-bar blue"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Wrap de Pollo Asado, Aguacate, Tomate y Queso Fresco</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Tortilla integral tipo wrap:</strong> 55 g (1 ud grande)</li>
+          <li><strong>Pechuga de pollo:</strong> 160 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Aguacate:</strong> 1/2 ud</li>
+          <li><strong>Queso fresco 0%:</strong> 50 g</li>
+          <li>Lechuga, tomate y pepino al gusto</li>
+          <li><strong>Aceite de oliva:</strong> 8 g</li>
+          <li>Limón, sal, comino, pimentón</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cocina el pollo a la plancha con comino y pimentón. Aplasta el aguacate con limón. Sobre la tortilla tibia, extiende el aguacate, añade el queso, el pollo en tiras, la lechuga y el tomate. Enrolla y corta en diagonal. Cena rápida de nivel.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE PILATES
+     MACROS INTERNOS: P 145g / C 160g / G 55g
+     Desayuno: P33 C42 G15 | Comida: P42 C63 G17
+     Snack:    P28 C26 G10 | Cena:   P42 C29 G13
+════════════════════════════════════════════════ -->
+<section id="pilates" class="section">
+  <div class="day-header">
+    <span class="day-label purple">🧘‍♀️ Día de movilidad</span>
+    <h2 class="day-title">Día de Pilates</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Más saciante y nutritivo.</strong> Carbohidratos algo más reducidos. Recetas que alimentan de verdad y te mantienen saciada sin necesidad de más.</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>160 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>55 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO PILATES | P33 C42 G15 -->
+    <div class="meal-card">
+      <div class="meal-card-bar purple"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+            <span class="meal-tag tag-snack">Saciante</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Tostada de Ricotta, Salmón Ahumado, Alcaparras y Eneldo</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Pan de centeno o integral:</strong> 60 g</li>
+          <li><strong>Ricotta o queso fresco batido 0%:</strong> 80 g</li>
+          <li><strong>Salmón ahumado:</strong> 70 g</li>
+          <li><strong>Huevo L:</strong> 1 ud <span class="crudo-tag">(en crudo, para escalfar)</span></li>
+          <li>Alcaparras, eneldo fresco, limón, pimienta negra</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Tuesta el pan. Extiende la ricotta con sal y pimienta. Coloca el salmón ahumado encima, añade las alcaparras, el eneldo y unas gotas de limón. Si quieres subirle el nivel, añade un huevo poché encima. Desayuno digno de brunch de lujo.</p>
+      </div>
+    </div>
+
+    <!-- COMIDA PILATES | P42 C63 G17 -->
+    <div class="meal-card">
+      <div class="meal-card-bar purple"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Ensalada de Garbanzos, Pepino, Feta y Pollo a la Menta</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Garbanzos cocidos (bote):</strong> 180 g <span class="crudo-tag">(peso escurrido)</span></li>
+          <li><strong>Pechuga de pollo:</strong> 130 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Queso feta light:</strong> 40 g</li>
+          <li><strong>Pepino:</strong> 1/2 ud</li>
+          <li>Tomate cherry y cebolla morada al gusto</li>
+          <li><strong>Aceite de oliva:</strong> 12 g</li>
+          <li>Menta fresca, limón, orégano, sal</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Cocina el pollo con menta, limón y orégano. Córtalo en tiras. Mezcla los garbanzos escurridos con el pepino en dados, los cherry, la cebolla y el feta desmenuzado. Añade el pollo y aliña con aceite y limón. Fresca, ligera y llena de sabor.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: Aguanta 3 días. El feta y la menta son el secreto para que esta ensalada sea diferente a las demás.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK PILATES | P28 C26 G10 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Queso Cottage con Piña y Almendras</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Queso cottage:</strong> 200 g</li>
+          <li><strong>Piña natural o en conserva al natural:</strong> 80 g <span class="crudo-tag">(peso escurrido si es en bote)</span></li>
+          <li><strong>Almendras naturales:</strong> 15 g</li>
+          <li>Canela al gusto</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Sirve el cottage en un tarro o tupper. Añade la piña en dados encima, las almendras y una pizca de canela. Listo. El snack favorito de Ana hecho realidad. Dulce, fresco y altísimo en proteína.</p>
+        <div class="tip-note">✨ Llévalo en un tarro de cristal con tapa. El queso cottage viaja genial en nevera portátil.</div>
+      </div>
+    </div>
+
+    <!-- CENA PILATES | P42 C29 G13 -->
+    <div class="meal-card">
+      <div class="meal-card-bar purple"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Merluza al Horno con Tomate, Aceitunas y Pan Crujiente</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Lomos de merluza:</strong> 200 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Tomate maduro:</strong> 1 ud</li>
+          <li><strong>Aceitunas negras sin hueso:</strong> 20 g</li>
+          <li><strong>Pan de centeno:</strong> 35 g (1 rebanada)</li>
+          <li><strong>Aceite de oliva:</strong> 10 g</li>
+          <li>Ajo, orégano, limón, sal, pimienta</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">En una bandeja de horno, coloca los lomos de merluza. Cubre con rodajas de tomate, las aceitunas, ajo laminado y orégano. Riega con aceite y zumo de limón. Hornea a 180°C durante 15-18 min. Sirve con la tostada de pan para no dejar nada del jugo.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE DESCANSO 1
+     MACROS INTERNOS: P 145g / C 145g / G 55g
+     Desayuno: P33 C38 G14 | Comida: P42 C58 G17
+     Snack:    P28 C22 G10 | Cena:   P42 C27 G14
+════════════════════════════════════════════════ -->
+<section id="descanso1" class="section">
+  <div class="day-header">
+    <span class="day-label sand">🌿 Día de recuperación</span>
+    <h2 class="day-title">Día de Descanso 1</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Déficit suave, máxima saciedad.</strong> Menos carbohidratos hoy, más proteína y fibra para mantenerte saciada. El déficit trabaja mientras descansas.</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>145 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>55 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO D1 | P33 C38 G14 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+            <span class="meal-tag tag-snack">Saciante</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Tostada de Pavo, Queso Fresco y Tomate con Aceite</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Pan de centeno o masa madre:</strong> 60 g</li>
+          <li><strong>Pavo en lonchas:</strong> 80 g</li>
+          <li><strong>Queso fresco 0%:</strong> 100 g</li>
+          <li><strong>Tomate maduro:</strong> 1 ud</li>
+          <li><strong>Aceite de oliva:</strong> 10 g</li>
+          <li><strong>Huevo L:</strong> 1 ud <span class="crudo-tag">(en crudo, opcional revuelto o poché)</span></li>
+          <li>Orégano, sal, pimienta negra</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Tuesta el pan. Pon rodajas de tomate encima con aceite y sal. Añade el queso fresco en trozos, las lonchas de pavo y el huevo (revuelto o poché, como prefieras). Espolvorea orégano. Sencillo, rápido y muy saciante.</p>
+      </div>
+    </div>
+
+    <!-- COMIDA D1 | P42 C58 G17 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Salmorejo Fit con Pollo Desmenuzado y Huevo Duro</h3>
+        <p class="meal-section-title">Ingredientes — Salmorejo</p>
+        <ul class="ingredients-list">
+          <li><strong>Tomate maduro:</strong> 400 g</li>
+          <li><strong>Pan del día anterior:</strong> 40 g</li>
+          <li><strong>Aceite de oliva:</strong> 12 g</li>
+          <li>1/2 diente de ajo, sal, vinagre</li>
+        </ul>
+        <p class="meal-section-title">Ingredientes — Guarnición</p>
+        <ul class="ingredients-list">
+          <li><strong>Pechuga de pollo:</strong> 150 g <span class="crudo-tag">(en crudo, para cocer y desmenuzar)</span></li>
+          <li><strong>Huevo L:</strong> 1 ud <span class="crudo-tag">(cocido duro)</span></li>
+          <li>Perejil picado</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Tritura los tomates con el pan remojado 10 min en agua, el ajo, el aceite, la sal y el vinagre. Afina la textura con la batidora de vaso durante 2-3 min hasta que quede muy cremoso. Cuece el pollo, enfría y desmenúzalo. Sirve el salmorejo frío con el pollo y el huevo picado encima.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: Lleva el salmorejo en tarro hermético y la guarnición separada. Aguanta 3 días frío. Un clásico andaluz convertido en tupper de élite.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK D1 | P28 C22 G10 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Tortitas de Maíz con Pavo y Queso Fresco</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Tortitas de maíz:</strong> 3 uds (≈24 g)</li>
+          <li><strong>Queso fresco 0%:</strong> 100 g</li>
+          <li><strong>Pavo en lonchas:</strong> 80 g</li>
+          <li>Pimienta, orégano, tomate cherry para acompañar</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Extiende el queso fresco sobre las tortitas. Coloca las lonchas de pavo encima. Pimienta y orégano al gusto. Las tortitas aparte si lo llevas de tupper. Snack crujiente, proteico y en 2 minutos.</p>
+      </div>
+    </div>
+
+    <!-- CENA D1 | P42 C27 G14 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Tortilla Proteica de Espinacas, Champiñones y Queso</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Huevos L:</strong> 2 uds <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Claras de huevo líquidas:</strong> 120 ml <span class="crudo-tag">(equivale a ~4 claras)</span></li>
+          <li><strong>Champiñones frescos:</strong> 120 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Espinacas frescas:</strong> 1 puñado grande</li>
+          <li><strong>Queso fresco 0%:</strong> 60 g</li>
+          <li><strong>Aceite de oliva:</strong> 8 g</li>
+          <li>Sal, pimienta, nuez moscada</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Saltea los champiñones laminados con las espinacas hasta evaporar el agua. Bate los huevos con las claras, sal y pimienta. En sartén antiadherente, vierte la mezcla, añade el salteado y el queso en trozos. Dobla cuando cuaje. Cena caliente lista en 12 minutos.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     DÍA DE DESCANSO 2
+     MACROS INTERNOS: P 145g / C 145g / G 55g
+     Desayuno: P32 C38 G13 | Comida: P42 C58 G18
+     Snack:    P28 C22 G9  | Cena:   P43 C27 G15
+════════════════════════════════════════════════ -->
+<section id="descanso2" class="section">
+  <div class="day-header">
+    <span class="day-label sand">🌿 Día de recuperación</span>
+    <h2 class="day-title">Día de Descanso 2</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj"><strong>Déficit activo sin pasar hambre.</strong> Recetas variadas con sabores diferentes, frescas y muy saciantes para terminar la semana con energía.</p>
+  </div>
+  <div class="macros-row">
+    <div class="macro-chip"><span>145 g</span>Proteína</div>
+    <div class="macro-chip"><span>145 g</span>Carbohidratos</div>
+    <div class="macro-chip"><span>55 g</span>Grasas</div>
+  </div>
+
+  <div class="meals-grid">
+
+    <!-- DESAYUNO D2 | P32 C38 G13 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Desayuno</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+            <span class="meal-tag tag-snack">Rápido</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Bowl de Skyr con Arándanos, Sésamo Negro y Crema de Almendra</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Skyr natural:</strong> 200 g</li>
+          <li><strong>Whey proteína sabor vainilla:</strong> 15 g <span class="crudo-tag">(peso en polvo)</span></li>
+          <li><strong>Arándanos:</strong> 1 puñado</li>
+          <li><strong>Sésamo negro:</strong> 8 g</li>
+          <li><strong>Crema de almendra 100%:</strong> 12 g</li>
+          <li><strong>Avena en copos:</strong> 20 g <span class="crudo-tag">(en crudo)</span></li>
+          <li>Canela al gusto</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Mezcla la proteína en el skyr hasta disolver. Vierte en bol. Añade la avena, los arándanos, el hilo de crema de almendra, el sésamo negro y la canela. Efecto visual espectacular. El desayuno de Instagram que te sacará de la cama.</p>
+        <div class="tip-note">✨ El sésamo negro sobre el blanco del skyr da un contraste precioso. No te lo saltes.</div>
+      </div>
+    </div>
+
+    <!-- COMIDA D2 | P42 C58 G18 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Comida</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-tupper">Ideal tupper</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Bowl de Soja Texturizada con Arroz, Verduras y Sésamo</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Soja texturizada fina:</strong> 60 g <span class="crudo-tag">(en crudo, antes de hidratar)</span></li>
+          <li><strong>Arroz basmati:</strong> 60 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Pimiento rojo:</strong> 1/2 ud</li>
+          <li><strong>Zanahoria:</strong> 1 ud mediana</li>
+          <li><strong>Tomate cherry:</strong> 8 uds</li>
+          <li><strong>Aceite de oliva:</strong> 12 g</li>
+          <li><strong>Sésamo tostado:</strong> 8 g</li>
+          <li>Salsa de soja baja en sal, ajo en polvo, comino, lima</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Hidrata la soja en agua caliente 15 min y escurre bien. Saltéala con ajo, comino y soja hasta dorar. Cuece el arroz. Monta el bowl con el arroz, la soja, las verduras crudas o salteadas y el sésamo. Aliña con aceite y lima.</p>
+        <div class="tupper-note">
+          <span class="icon">🥡</span>
+          <p>Tupper: Prepara el domingo y aguanta 4 días en nevera. Es el tupper más económico y completo del plan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACK D2 | P28 C22 G9 -->
+    <div class="meal-card">
+      <div class="meal-card-bar accent"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Snack</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-snack">Rápido y transportable</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Batido de Proteína con Leche y Nueces</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Whey proteína sabor chocolate o café:</strong> 30 g <span class="crudo-tag">(peso en polvo)</span></li>
+          <li><strong>Leche semidesnatada:</strong> 250 ml</li>
+          <li><strong>Nueces:</strong> 15 g</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Agita la proteína con la leche en botella shaker. Las nueces aparte en una bolsita. El snack más rápido del mundo que cubre perfectamente las necesidades del día de descanso.</p>
+      </div>
+    </div>
+
+    <!-- CENA D2 | P43 C27 G15 -->
+    <div class="meal-card">
+      <div class="meal-card-bar sand"></div>
+      <div class="meal-body">
+        <div class="meal-time-row">
+          <span class="meal-time">Cena</span>
+          <div class="meal-tags">
+            <span class="meal-tag tag-light">Cena ligera</span>
+            <span class="meal-tag tag-protein">Alto en proteína</span>
+          </div>
+        </div>
+        <h3 class="meal-name">Gambas al Ajillo con Espárragos y Tostada de Centeno</h3>
+        <p class="meal-section-title">Ingredientes</p>
+        <ul class="ingredients-list">
+          <li><strong>Gambas peladas frescas o congeladas:</strong> 200 g <span class="crudo-tag">(en crudo)</span></li>
+          <li><strong>Espárragos blancos en conserva:</strong> 6-8 uds <span class="crudo-tag">(peso escurrido)</span></li>
+          <li><strong>Pan de centeno:</strong> 40 g (1 rebanada)</li>
+          <li><strong>Aceite de oliva:</strong> 10 g</li>
+          <li>Ajo (2 dientes), perejil, guindilla opcional, limón, sal</li>
+        </ul>
+        <p class="meal-section-title">Preparación</p>
+        <p class="prep-text">Sofríe el ajo laminado en el aceite hasta dorar. Añade las gambas a fuego vivo 2-3 min. Añade los espárragos, zumo de limón y perejil. Sirve en sartén con la tostada para mojar. Cena de restaurante en 10 minutos y sin esfuerzo.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ LISTA DE LA COMPRA ═══════════════ -->
+<section id="compra" class="section">
+  <div class="day-header">
+    <span class="day-label">🛒 Semana completa</span>
+    <h2 class="day-title">Lista de la Compra</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj">Toca cada producto para marcarlo como comprado. Prepara la nevera el domingo y la semana vuela.</p>
+  </div>
+
+  <div class="shopping-grid">
+
+    <div class="shopping-category">
+      <h3>🥩 Proteínas</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pechuga de pollo (600 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pechuga de pavo en filetes (300 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pavo en lonchas finas (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Carne picada de ternera magra (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Salmón fresco en lomos (350 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Salmón ahumado (100 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Merluza en lomos (400 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Gambas peladas frescas o congeladas (400 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Atún al natural en lata (2 latas × 80 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Soja texturizada fina (100 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Edamame congelado (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Huevos L (12 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Claras de huevo líquidas (500 ml)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Proteína Whey (sabor vainilla y/o chocolate)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🌾 Hidratos</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pan de centeno o masa madre</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pan de hamburguesa integral (4 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Tortillas integrales tipo wrap (4 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Tortitas de maíz (1 paquete)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Arroz basmati (500 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pasta integral — fusilli o penne (500 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Avena en copos finos (500 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Cereales / muesli sin azúcar</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Granola sin azúcar (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Patatas (600 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Boniato (300 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Garbanzos cocidos en bote (2 botes)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Maíz dulce en conserva (1 bote)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🥦 Verduras y hortalizas</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Espinacas frescas en bolsa (300 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Champiñones frescos (300 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Tomates maduros (1 kg)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Tomate cherry (400 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pepino (2 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pimiento rojo y verde (2 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Zanahoria (4 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Cebolla morada (2 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Espárragos blancos en conserva (1 bote)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pimiento asado en conserva (1 bote)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Rúcula (bolsa)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Lechuga o mix de hojas</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Alcaparras (tarro pequeño)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🍓 Frutas</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Plátanos (4-5 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Fresas frescas o congeladas (400 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Arándanos frescos (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Mango congelado (400 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Piña natural o en conserva al natural (1 ud o 1 bote)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Kiwis (4 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Aguacate (3 uds)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Limones y limas (6 uds)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🫒 Grasas saludables</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Aceite de oliva virgen extra</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Crema de cacahuete 100% sin azúcar</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Crema de almendra 100%</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Almendras naturales (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Nueces (100 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Sésamo tostado blanco y negro</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Semillas de chía (100 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Aceitunas negras sin hueso (1 bote)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🧀 Lácteos y refrigerados</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Skyr natural (6 tarros × 200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Yogur griego 0% (4 tarros)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Queso cottage (3 tarrinas)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Queso fresco 0% (600 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Ricotta o queso fresco batido 0% (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Mozzarella light (2 bolas)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Queso feta light (200 g)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Leche semidesnatada (1,5 l)</li>
+      </ul>
+    </div>
+
+    <div class="shopping-category">
+      <h3>🧂 Condimentos y especias</h3>
+      <ul>
+        <li onclick="toggleItem(this)"><span class="check"></span>Sal y pimienta negra</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Ajo en polvo</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Orégano seco</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Pimentón dulce y ahumado</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Comino molido</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Canela en polvo</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Eneldo seco o fresco</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Menta fresca</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Albahaca fresca</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Vinagre balsámico y de jerez</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Salsa de soja baja en sal</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Mostaza de Dijon</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Miel (bote pequeño)</li>
+        <li onclick="toggleItem(this)"><span class="check"></span>Cacao puro en polvo sin azúcar</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ NOTAS ═══════════════ -->
+<section id="notas" class="section">
+  <div class="day-header">
+    <span class="day-label">📋 Importante</span>
+    <h2 class="day-title">Notas del Plan</h2>
+    <div class="section-divider"></div>
+    <p class="day-obj">Pequeños hábitos que hacen grandes diferencias. Vuélvelo a leer siempre que necesites un recordatorio.</p>
+  </div>
+
+  <div class="notes-grid">
+    <div class="note-card highlight">
+      <div class="note-icon">📏</div>
+      <h3>Sobre los gramajes</h3>
+      <p>Todos los pesos indicados en las recetas corresponden al alimento <strong>en crudo</strong>, salvo productos listos para consumir: yogur, skyr, queso cottage, pan, tortitas, fruta fresca y verduras ya lavadas. Las <strong>conservas</strong> (atún, garbanzos, maíz, espárragos, pimiento asado) se indican siempre como <strong>peso escurrido</strong>. La <strong>proteína en polvo</strong> se indica siempre como <strong>peso del producto en polvo</strong>.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">💧</div>
+      <h3>Hidratación diaria</h3>
+      <p>Bebe entre 2 y 2,5 litros de agua al día. En días de entrenamiento o calor, añade electrolitos. Un truco sencillo: una pizca de sal al agua con una rodaja de limón.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">🚶‍♀️</div>
+      <h3>Mantén los pasos</h3>
+      <p>Los pasos diarios son parte activa del plan. Pasear después de comer ayuda a gestionar el azúcar en sangre y la digestión. No los sacrifiques por cansancio.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">⚖️</div>
+      <h3>Control del peso</h3>
+      <p>Pésate en ayunas, tras ir al baño, siempre a la misma hora. Lo importante es el <strong>promedio semanal</strong>, no el número de un día concreto. Las fluctuaciones de ±1 kg son completamente normales.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">⏳</div>
+      <h3>Paciencia con los ajustes</h3>
+      <p>Solo ajusta el plan si el promedio no baja durante <strong>10-14 días consecutivos</strong>. Un solo día estancada no significa nada. Confía en el proceso y deja que los datos hablen.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">🏋️‍♀️</div>
+      <h3>Prioridad: rendimiento</h3>
+      <p>Si en un día de fuerza te sientes sin energía, añade 20-30 g más de arroz o pasta. Preservar la masa muscular es la prioridad número uno durante el minicut.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">🔄</div>
+      <h3>Flexibilidad de proteínas</h3>
+      <p>Puedes intercambiar proteínas entre días (pollo por pavo, merluza por gambas, atún por pollo) manteniendo la misma cantidad en gramos. Lo que no cambia es la proteína total del día.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">❤️</div>
+      <h3>Adherencia primero</h3>
+      <p>Si un día no puedes seguir el plan exacto, no pasa nada. Prioriza proteína alta y modera las grasas. Un día flexible no arruina el plan. Lo que lo arruina es abandonarlo.</p>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">😴</div>
+      <h3>Descanso y sueño</h3>
+      <p>El sueño es parte del plan. Duerme 7-8 horas. La privación de sueño aumenta el cortisol y dificulta la pérdida de grasa aunque el déficit esté perfectamente calculado.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 36px; background: var(--white); border: 1px solid var(--beige-dark); border-radius: 20px; padding: 36px; text-align: center;">
+    <div style="font-size: 36px; margin-bottom: 12px;">✨</div>
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text); margin-bottom: 12px;">Recuerda, Ana</h3>
+    <p style="color: var(--text-light); font-size: 14px; max-width: 520px; margin: 0 auto; line-height: 1.8;">Este plan está diseñado para ti, con tus gustos y tu estilo de vida. El objetivo no es la perfección, es la consistencia. Cada semana que sigues el plan es un paso hacia donde quieres estar. Tú puedes con esto. 💚</p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  Plan Nutricional Personalizado · Ana · Minicut 5 Semanas · Elaborado con ❤️
+</footer>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-wrapper').offsetTop - 10, behavior: 'smooth' });
+  }
+
+  function toggleItem(li) {
+    li.classList.toggle('checked');
+    const check = li.querySelector('.check');
+    check.textContent = li.classList.contains('checked') ? '✓' : '';
+  }
+</script>
+</body>
+</html>
